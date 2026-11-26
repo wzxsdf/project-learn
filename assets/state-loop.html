@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>「项目名」·「核心子系统」主循环状态图</title>
+<style>
+  body { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; background:#eef2f7; margin:0; padding:36px 24px; color:#0f172a; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .sub { color:#475569; font-size:14px; margin:0 0 20px; }
+  .board { background:#fff; border-radius:16px; box-shadow:0 6px 24px rgba(15,23,42,.08); padding:20px; }
+  svg { width:100%; height:auto; display:block; }
+  .notes { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-top:20px; }
+  .note { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 2px 10px rgba(15,23,42,.06); font-size:13px; line-height:1.7; }
+  .note b { display:block; margin-bottom:4px; }
+  text { font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; }
+</style>
+</head>
+<body>
+<!-- 图型：状态循环图（深潜模式的核心图，服务 L3）。
+     回答的问题：核心循环每轮做哪几步、什么时候退出、有哪些随时会介入的机制。
+     四个色带自上而下：入口准备 → 主循环（步骤行 + 出口行）→ 横切机制 → 阅读地图。
+     画法要点：
+       · 步骤顺序必须是真实执行顺序（从源码核实，不凭印象排）。
+       · 回环虚线从色带右外侧绕到下方，再沿左外侧回到步骤 ①——不要从卡片中间穿过。
+       · 横切机制不画进步骤行：它们不固定发生在某一步，单独放一个色带。 -->
+
+<div class="wrap">
+  <h1>「项目名」·「核心子系统」主循环状态图</h1>
+  <p class="sub">「一句话：这个子系统在项目里承担什么」｜ 编号 ① – ④ = 每一轮的固定步骤，橙色虚线 = 回到下一轮</p>
+  <div class="board">
+  <svg viewBox="0 0 1240 1230" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="mIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f46e5"/></marker>
+      <marker id="mGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+      <marker id="mOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+    </defs>
+
+    <text x="60" y="42" font-size="22" font-weight="700">「核心子系统」主循环 · 状态图</text>
+    <text x="60" y="66" font-size="13" fill="#475569">「一句设计取向，例如：核心单元本身不保存状态，历史每次从外部重建」</text>
+
+    <!-- 入口 -->
+    <rect x="60" y="100" width="1120" height="200" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+    <text x="80" y="126" font-size="13" font-weight="700" fill="#3730a3">入口 · 「一次执行开始前的准备（外部装配 + 自身前置）」</text>
+
+    <rect x="90" y="146" width="530" height="150" rx="10" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="106" y="170" font-size="12.5" font-weight="700" fill="#3730a3">「调用方装配」</text>
+    <text x="106" y="194" font-size="10">「谁触发：前端 / 调度器 / 上一步」</text>
+    <text x="106" y="212" font-size="10">「取哪些配置」</text>
+    <text x="106" y="230" font-size="10">「重建哪些状态（历史 / 上下文）」</text>
+    <text x="106" y="248" font-size="10">「注册了哪些能力，按权限裁掉了什么」</text>
+    <text x="106" y="266" font-size="10">「为什么要在这里而不是后面做」</text>
+    <text x="106" y="284" font-size="10" fill="#64748b">「对应目录」</text>
+
+    <rect x="650" y="146" width="530" height="150" rx="10" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="666" y="170" font-size="12.5" font-weight="700" fill="#3730a3">「执行单元的前置」</text>
+    <text x="666" y="194" font-size="10">「组装给核心逻辑的输入，由哪几部分构成」</text>
+    <text x="666" y="212" font-size="10">「第一部分：规则与身份」</text>
+    <text x="666" y="230" font-size="10">「第二部分：历史」</text>
+    <text x="666" y="248" font-size="10">「第三部分：本次输入」</text>
+    <text x="666" y="266" font-size="10">「列出可用能力清单（顺序为什么重要）」</text>
+    <text x="666" y="284" font-size="10" fill="#64748b">「对应目录」</text>
+
+    <line x1="340" y1="304" x2="340" y2="334" stroke="#4f46e5" stroke-width="3" marker-end="url(#mIndigo)"/>
+    <text x="354" y="326" font-size="10.5" font-weight="700" fill="#4f46e5">进入循环</text>
+
+    <!-- 主循环 -->
+    <rect x="60" y="338" width="1120" height="366" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="84" y="364" font-size="13" font-weight="700" fill="#166534">主循环 · 每轮固定做这几步（① → ④ 左到右；橙色虚线表示回到步骤 ①）</text>
+
+    <rect x="90" y="384" width="247" height="150" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="106" y="408" font-size="12" font-weight="700" fill="#166534">① 「第一步名称」</text>
+    <text x="106" y="430" font-size="9.5">「每轮开头固定做什么」</text>
+    <text x="106" y="446" font-size="9.5">「为什么要在开头做」</text>
+    <text x="106" y="462" font-size="9.5">「输入是什么 → 输出是什么」</text>
+    <text x="106" y="478" font-size="9.5">「失败怎么办」</text>
+    <text x="106" y="494" font-size="9.5">「对应模块 / 函数」</text>
+    <text x="106" y="510" font-size="9.5" fill="#64748b">「读代码提示」</text>
+
+    <rect x="361" y="384" width="247" height="150" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="377" y="408" font-size="12" font-weight="700" fill="#166534">② 「第二步名称」</text>
+    <text x="377" y="430" font-size="9.5">「这一步做什么」</text>
+    <text x="377" y="446" font-size="9.5">「为什么要有这一步」</text>
+    <text x="377" y="462" font-size="9.5">「没有它会怎样」</text>
+    <text x="377" y="478" font-size="9.5">「触发条件 / 阈值」</text>
+    <text x="377" y="494" font-size="9.5">「对应模块 / 函数」</text>
+    <text x="377" y="510" font-size="9.5" fill="#64748b">「读代码提示」</text>
+
+    <rect x="632" y="384" width="247" height="150" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="648" y="408" font-size="12" font-weight="700" fill="#1e40af">③ 「与外界交互的一步」</text>
+    <text x="648" y="430" font-size="9.5">「在哪里与外界交互」</text>
+    <text x="648" y="446" font-size="9.5">「这是不是唯一的交互点」</text>
+    <text x="648" y="462" font-size="9.5">「带了哪些保险：重试 / 超时 / 降级」</text>
+    <text x="648" y="478" font-size="9.5">「输出去哪」</text>
+    <text x="648" y="494" font-size="9.5">「对应模块 / 函数」</text>
+    <text x="648" y="510" font-size="9.5" fill="#64748b">「读代码提示」</text>
+
+    <rect x="903" y="384" width="247" height="150" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="919" y="408" font-size="12" font-weight="700" fill="#166534">④ 「动作 + 记录」</text>
+    <text x="919" y="430" font-size="9.5">「动手做什么」</text>
+    <text x="919" y="446" font-size="9.5">「结果怎么写回」</text>
+    <text x="919" y="462" font-size="9.5">「写回之后为什么回到步骤 ①」</text>
+    <text x="919" y="478" font-size="9.5">「怎么判断该继续还是收工」</text>
+    <text x="919" y="494" font-size="9.5">「对应模块 / 函数」</text>
+    <text x="919" y="510" font-size="9.5" fill="#64748b">「读代码提示」</text>
+
+    <line x1="339" y1="459" x2="357" y2="459" stroke="#16a34a" stroke-width="2" marker-end="url(#mGreen)"/>
+    <line x1="610" y1="459" x2="628" y2="459" stroke="#16a34a" stroke-width="2" marker-end="url(#mGreen)"/>
+    <line x1="881" y1="459" x2="899" y2="459" stroke="#16a34a" stroke-width="2" marker-end="url(#mGreen)"/>
+
+    <!-- 出口行 -->
+    <line x1="213" y1="538" x2="213" y2="552" stroke="#ea580c" stroke-width="2" marker-end="url(#mOrange)"/>
+    <line x1="484" y1="538" x2="484" y2="552" stroke="#ea580c" stroke-width="2" marker-end="url(#mOrange)"/>
+    <line x1="755" y1="538" x2="755" y2="552" stroke="#ea580c" stroke-width="2" marker-end="url(#mOrange)"/>
+    <line x1="1026" y1="538" x2="1026" y2="552" stroke="#ea580c" stroke-width="2" marker-end="url(#mOrange)"/>
+
+    <rect x="90" y="556" width="247" height="100" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="106" y="580" font-size="11.5" font-weight="700" fill="#9a3412">出口一 「正常结束」</text>
+    <text x="106" y="602" font-size="9.5">「什么条件下走这里」</text>
+    <text x="106" y="618" font-size="9.5">「走这里之后发生什么」</text>
+    <text x="106" y="634" font-size="9.5">「读者该记住什么」</text>
+
+    <rect x="361" y="556" width="247" height="100" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="377" y="580" font-size="11.5" font-weight="700" fill="#9a3412">出口二 「预算耗尽」</text>
+    <text x="377" y="602" font-size="9.5">「什么条件下走这里」</text>
+    <text x="377" y="618" font-size="9.5">「怎么收尾（不留悬案）」</text>
+    <text x="377" y="634" font-size="9.5">「读者该记住什么」</text>
+
+    <rect x="632" y="556" width="247" height="100" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="648" y="580" font-size="11.5" font-weight="700" fill="#9a3412">出口三 「挂起等待」</text>
+    <text x="648" y="602" font-size="9.5">「什么条件下走这里」</text>
+    <text x="648" y="618" font-size="9.5">「现场怎么保存、怎么恢复」</text>
+    <text x="648" y="634" font-size="9.5">「读者该记住什么」</text>
+
+    <rect x="903" y="556" width="247" height="100" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="919" y="580" font-size="11.5" font-weight="700" fill="#9a3412">出口四 「意外退出」</text>
+    <text x="919" y="602" font-size="9.5">「有哪些意外：取消 / 拦截 / 崩溃」</text>
+    <text x="919" y="618" font-size="9.5">「怎么保证收尾一定发生」</text>
+    <text x="919" y="634" font-size="9.5">「读者该记住什么」</text>
+
+    <!-- 回环：右外侧下行 → 出口行下方左行 → 左外侧上行 → 回到步骤 ① -->
+    <polyline points="1150,536 1186,536 1186,676 72,676 72,459 84,459" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#mOrange)"/>
+    <text x="50" y="567" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="middle" transform="rotate(-90 50 567)">回到步骤 ①（示例）</text>
+
+    <!-- 横切机制 -->
+    <rect x="60" y="728" width="1120" height="272" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="80" y="754" font-size="13" font-weight="700" fill="#5b21b6">横切机制 · 「不固定在某一步、随时可能介入的机制（循环的变速器）」</text>
+
+    <rect x="90" y="774" width="530" height="220" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="106" y="798" font-size="12.5" font-weight="700" fill="#5b21b6">「机制一，例如：上下文压缩」</text>
+    <text x="106" y="822" font-size="10">触发：「什么条件下启动」</text>
+    <text x="106" y="840" font-size="10">「阈值或信号是什么」</text>
+    <text x="106" y="858" font-size="10">做法：「分几步、每步做什么」</text>
+    <text x="106" y="876" font-size="10">「做完了留下什么」</text>
+    <text x="106" y="894" font-size="10">兜底：「压不下去 / 失败时怎么办」</text>
+    <text x="106" y="912" font-size="10">为什么这样设计：「一句话」</text>
+    <text x="106" y="930" font-size="10">「没有它会怎样」</text>
+    <text x="106" y="948" font-size="10" fill="#64748b">「对应目录」</text>
+
+    <rect x="650" y="774" width="530" height="220" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="666" y="798" font-size="12.5" font-weight="700" fill="#5b21b6">「机制二，例如：挂起与恢复」</text>
+    <text x="666" y="822" font-size="10">触发：「什么条件下启动」</text>
+    <text x="666" y="840" font-size="10">「等待分几段：先怎样、超时再怎样」</text>
+    <text x="666" y="858" font-size="10">做法：「现场保存哪些内容」</text>
+    <text x="666" y="876" font-size="10">「保存在哪、谁来唤醒」</text>
+    <text x="666" y="894" font-size="10">恢复：「从哪一步继续」</text>
+    <text x="666" y="912" font-size="10">为什么这样设计：「一句话」</text>
+    <text x="666" y="930" font-size="10">「没有它会怎样」</text>
+    <text x="666" y="948" font-size="10" fill="#64748b">「对应目录」</text>
+
+    <!-- 图例 -->
+    <text x="80" y="1024" font-size="10.5" fill="#475569">图例：靛蓝＝入口准备 · 绿＝循环步骤 · 蓝＝与外界交互的一步 · 橙＝退出出口 · 橙虚线＝回环 · 紫＝横切机制</text>
+
+    <!-- 底部面板 -->
+    <rect x="60" y="1038" width="1120" height="172" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="84" y="1066" font-size="13" font-weight="700">源码阅读地图（按此顺序读，每一条都是准确入口）</text>
+
+    <text x="84" y="1094" font-size="10.5" font-weight="700" fill="#3730a3">读的顺序</text>
+    <text x="84" y="1118" font-size="10.5">第一步 · 「主循环骨架文件」</text>
+    <text x="84" y="1136" font-size="10" fill="#64748b">「只看循环条件与退出，不深入调用」</text>
+    <text x="84" y="1158" font-size="10.5">第二步 · 「逐步骤对照 ① – ④」</text>
+    <text x="84" y="1176" font-size="10" fill="#64748b">「每步开头是否先经过横切机制」</text>
+    <text x="84" y="1194" font-size="10.5">第三步 · 「横切机制」</text>
+
+    <text x="452" y="1094" font-size="10.5" font-weight="700" fill="#3730a3">断点实验建议</text>
+    <text x="452" y="1118" font-size="10.5">「断点一：每轮的入口函数」</text>
+    <text x="452" y="1136" font-size="10" fill="#64748b">「在这里能看到完整的一轮」</text>
+    <text x="452" y="1158" font-size="10.5">「断点二：与外界交互的调用点」</text>
+    <text x="452" y="1176" font-size="10" fill="#64748b">「观察输入与输出」</text>
+    <text x="452" y="1194" font-size="10.5">「断点三：收尾函数」</text>
+
+    <text x="820" y="1094" font-size="10.5" font-weight="700" fill="#3730a3">容易忽略但重要</text>
+    <text x="820" y="1118" font-size="10.5">「一个反直觉的设计点」</text>
+    <text x="820" y="1136" font-size="10" fill="#64748b">「为什么它重要」</text>
+    <text x="820" y="1158" font-size="10.5">「一个保证（例如：结束只宣告一次）」</text>
+    <text x="820" y="1176" font-size="10" fill="#64748b">「靠什么机制保证」</text>
+    <text x="820" y="1194" font-size="10.5">「一个数值 / 阈值及其含义」</text>
+  </svg>
+  </div>
+
+  <div class="notes">
+    <div class="note"><b>「这张图回答了什么问题」</b>「一句话：一轮到底发生了什么。」</div>
+    <div class="note"><b>「一条可靠性设计」</b>「例如：收尾动作无论从哪个出口都会执行，所以外界永远能收到结束信号。」</div>
+    <div class="note"><b>配套阅读</b>「指向学习包里的配套导读章节。」</div>
+  </div>
+</div>
+</body>
+</html>

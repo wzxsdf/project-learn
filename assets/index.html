@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>「项目名」学习包</title>
+<style>
+  body { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; background:#eef2f7; margin:0; padding:36px 24px; color:#0f172a; }
+  .wrap { max-width:960px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  .sub { color:#475569; font-size:14.5px; margin:0 0 24px; line-height:1.8; }
+  .card { background:#fff; border-radius:14px; box-shadow:0 4px 18px rgba(15,23,42,.07); padding:22px 26px; margin-bottom:22px; }
+  .card > h2 { font-size:18px; margin:0 0 12px; }
+  p, li { font-size:14px; line-height:1.9; }
+  .paths { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .path { background:#f8fafc; border-radius:10px; padding:12px 16px; font-size:13.5px; line-height:1.8; }
+  .path b { display:block; margin-bottom:2px; }
+  .tier { border:1px solid #e2e8f0; border-radius:12px; padding:14px 18px; margin-bottom:12px; }
+  .tier-head { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .badge { display:inline-block; min-width:44px; text-align:center; padding:2px 10px; border-radius:12px; font-size:13px; font-weight:700; }
+  .b0 { background:#eff6ff; color:#1d4ed8; } .b1 { background:#f0fdf4; color:#15803d; } .b2 { background:#f0fdfa; color:#0f766e; }
+  .b3 { background:#faf5ff; color:#6d28d9; } .b4 { background:#fff7ed; color:#c2410c; }
+  .time { margin-left:auto; color:#64748b; font-size:12.5px; }
+  .tier ul { margin:4px 0 6px; padding-left:20px; }
+  .tier a { color:#4f46e5; text-decoration:none; font-weight:600; }
+  .tier a:hover { text-decoration:underline; }
+  .check { color:#166534; font-size:13px; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { background:#f1f5f9; text-align:left; padding:8px 12px; border:1px solid #e2e8f0; }
+  td { padding:8px 12px; border:1px solid #e2e8f0; line-height:1.7; }
+  .tag { display:inline-block; padding:1px 9px; border-radius:10px; font-size:12px; font-weight:600; background:#eef2ff; color:#4338ca; }
+  .warn { background:#fffbeb; border-left:4px solid #f59e0b; padding:10px 14px; border-radius:0 8px 8px 0; font-size:13.5px; line-height:1.8; }
+</style>
+</head>
+<body>
+<!-- 学习包入口页：读者打开的第一个文件。
+     四块内容：这个项目是什么（三句话）→ 怎么用这个包（按目的选路径）→ 学习路线（按梯度分组，链接到各文件，带过关自检）→ 文件清单与未覆盖项。
+     规则：
+       · 链接必须是学习包里真实存在的文件名（交付前逐个核对）。
+       · 每一级只列该级该读的文件；没产出的级别整块删掉，不要留空壳。
+       · 「未覆盖与推测」如实写——读者最怕把猜测当成事实。 -->
+
+<div class="wrap">
+  <h1>「项目名」学习包</h1>
+  <p class="sub">「三句话：这个项目为谁解决什么问题、核心由哪几部分组成、最值得先弄懂的是什么」<br>模式：「速览 / 深潜 / 完整」· 覆盖梯度：「L0 – L4」· 生成于 「日期」</p>
+
+  <div class="card">
+    <h2>怎么用这个学习包</h2>
+    <div class="paths">
+      <div class="path"><b>想系统学会</b>L0 → L1 → L2 → L3 → L4 顺序走，每级读完用「过关自检」检验。</div>
+      <div class="path"><b>准备贡献代码</b>L0 → L2 → L4；遇到看不懂的机制再回 L3。</div>
+      <div class="path"><b>要讲给别人听 / 面试</b>L0 → L1 → L3，重点是讲清主链路与设计取舍。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>学习路线</h2>
+
+    <div class="tier">
+      <div class="tier-head"><span class="badge b0">L0</span><b>五分钟认识 —— 这是什么？</b><span class="time">约 「N」 分钟</span></div>
+      <ul>
+        <li><a href="01-architecture.html">「全景架构图」</a> —— 「只看层标题与三条要点卡」</li>
+        <li><a href="guide.html">「导读 · 第 0 章」</a> —— 「几张图的关系」</li>
+      </ul>
+      <div class="check">过关自检：□ 「能向外行讲清项目用途」　□ 「核心术语都听得懂」</div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-head"><span class="badge b1">L1</span><b>主干链路 —— 怎么跑起来？</b><span class="time">约 「N」 分钟</span></div>
+      <ul>
+        <li><a href="01-architecture.html">「全景架构图」</a> —— 「跟着 ① – ⑥ 编号走一遍」</li>
+        <li><a href="guide.html">「导读 · 第 1 章」</a> —— 「一条主链路的故事」</li>
+      </ul>
+      <div class="check">过关自检：□ 「能复述一次请求经过的每一站」　□ 「知道数据在哪一步落盘」</div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-head"><span class="badge b2">L2</span><b>模块地图 —— 代码在哪？</b><span class="time">约 「N」 分钟</span></div>
+      <ul>
+        <li><a href="02-modules.html">「模块地图与装配链」</a> —— 「一卡一职责，可当目录索引用」</li>
+      </ul>
+      <div class="check">过关自检：□ 「给一个功能名能指出模块」　□ 「说得出模块间依赖方向」</div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-head"><span class="badge b3">L3</span><b>核心机制 —— 为什么这样设计？</b><span class="time">约 「N」 小时</span></div>
+      <ul>
+        <li><a href="03-loop.html">「主循环状态图」</a> —— 「每轮做哪几步、何时退出」</li>
+        <li><a href="04-sequence.html">「泳道时序图」</a> —— 「一次调用的先后顺序」</li>
+        <li><a href="guide.html">「导读 · 第 2 章」</a> —— 「去掉源码标注的逐步讲解」</li>
+        <li><a href="facts.md">「事实卡（源码索引）」</a> —— 「图上每个标注的出处」</li>
+      </ul>
+      <div class="check">过关自检：□ 「讲得清每步干什么、为什么」　□ 「说得出一个设计权衡」</div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-head"><span class="badge b4">L4</span><b>上手贡献 —— 我怎么改？</b><span class="time">约 「N」</span></div>
+      <ul>
+        <li><a href="05-contribute.html">「贡献指南」</a> —— 「环境启动、扩展点清单、断点实验、第一个改动（文字页，沿用导读样式）」</li>
+      </ul>
+      <div class="check">过关自检：□ 「本地环境跑通」　□ 「找到扩展点」　□ 「完成第一个小改动」</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>文件清单</h2>
+    <table>
+      <tr><th>文件</th><th>是什么</th><th>服务梯度</th></tr>
+      <tr><td>index.html</td><td>本页，学习入口</td><td><span class="tag">全部</span></td></tr>
+      <tr><td>01-architecture.html</td><td>「全景架构图」</td><td><span class="tag">L0 · L1</span></td></tr>
+      <tr><td>02-modules.html</td><td>「模块地图与装配链」</td><td><span class="tag">L2</span></td></tr>
+      <tr><td>03-loop.html · 04-sequence.html</td><td>「核心机制图」</td><td><span class="tag">L3</span></td></tr>
+      <tr><td>05-contribute.html</td><td>「贡献路线图」</td><td><span class="tag">L4</span></td></tr>
+      <tr><td>guide.html</td><td>「导读（去掉源码标注的逐步讲解）」</td><td><span class="tag">全部</span></td></tr>
+      <tr><td>facts.md</td><td>「事实卡：图与导读的事实来源，兼作源码索引」</td><td><span class="tag">L3</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>未覆盖与推测</h2>
+    <div class="warn">「如实列出：哪些模块没有深入、哪些结论来自文档而非代码、哪些是推测。没有就写『本次覆盖范围内没有推测项』。」</div>
+  </div>
+</div>
+</body>
+</html>

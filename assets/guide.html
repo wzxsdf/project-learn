@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>「项目名」导读 ·「学习包名称」</title>
+<style>
+  body { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; background:#eef2f7; margin:0; padding:36px 24px; color:#0f172a; }
+  .wrap { max-width:960px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  .sub { color:#475569; font-size:14.5px; margin:0 0 28px; line-height:1.8; }
+  .toc { background:#fff; border-radius:14px; box-shadow:0 4px 18px rgba(15,23,42,.07); padding:18px 24px; margin-bottom:24px; }
+  .toc b { display:block; margin-bottom:8px; font-size:15px; }
+  .toc a { color:#4f46e5; text-decoration:none; font-size:13.5px; line-height:2; margin-right:18px; }
+  .toc a:hover { text-decoration:underline; }
+  .chapter { background:#fff; border-radius:14px; box-shadow:0 4px 18px rgba(15,23,42,.07); padding:26px 30px; margin-bottom:26px; }
+  .chapter > h2 { font-size:20px; margin:0 0 4px; padding-bottom:10px; border-bottom:2px solid #e2e8f0; }
+  .chapter > .lead { color:#475569; font-size:13.5px; margin:10px 0 18px; line-height:1.8; }
+  h3 { font-size:16px; margin:26px 0 10px; }
+  h3.step { color:#166534; }
+  h3.plain { color:#3730a3; }
+  p { font-size:14px; line-height:1.95; margin:0 0 12px; }
+  p.key { background:#fffbeb; border-left:4px solid #f59e0b; padding:10px 14px; border-radius:0 8px 8px 0; }
+  .metaphor { color:#7c3aed; font-weight:600; }
+  ol.flow { counter-reset:s; list-style:none; padding:0; margin:0 0 14px; }
+  ol.flow > li { counter-increment:s; position:relative; padding:10px 14px 10px 52px; margin-bottom:8px; background:#f8fafc; border-radius:10px; font-size:14px; line-height:1.85; }
+  ol.flow > li::before { content:counter(s); position:absolute; left:14px; top:12px; width:26px; height:26px; border-radius:50%; background:#16a34a; color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  ol.flow.indigo > li::before { background:#4f46e5; }
+  ol.flow.violet > li::before { background:#7c3aed; }
+  ol.flow.slate > li::before { background:#475569; }
+  ol.flow.orange > li::before { background:#ea580c; }
+  ol.flow li b { color:#0f172a; }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:13.5px; }
+  th { background:#f1f5f9; text-align:left; padding:8px 12px; border:1px solid #e2e8f0; }
+  td { padding:8px 12px; border:1px solid #e2e8f0; line-height:1.7; }
+  .check { background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:12px 16px; font-size:13.5px; line-height:1.9; }
+</style>
+</head>
+<body>
+<!-- 导读模板：学习包里的每张图配一章。
+     读者设定：会写代码，但没读过这个项目，也没看过这些图。
+     三条铁律：
+       1. 正文不出现文件名、函数名、行号。用「角色」称呼模块（例如「海关」「发动机」「信箱」），
+          源码位置只放在图上和事实卡里。
+       2. 每一步讲三件事：做什么 / 为什么要有这一步 / 没有它会怎样。只讲「做什么」的就是晦涩报告。
+       3. 比喻可以用，但要用 <span class="metaphor"> 标出来，而且必须准确——讲不清的比喻不如不用。
+     章节结构固定：第 0 章讲几张图的关系 → 每张图一章 → 最后一章是几条硬规矩和学习路径。
+     「」里是占位说明，写完必须全部替换掉。 -->
+
+<div class="wrap">
+  <h1>「项目名」导读 ·「学习包名称」</h1>
+  <p class="sub">这份导读配合学习包里的图使用：<b>「图一名称」</b>、<b>「图二名称」</b>、<b>「图三名称」</b>。它不做源码分析，只讲一件事——<b>每一步在干什么、为什么要有这一步</b>。看完导读再看图，图上的每个框你都能说出它的「角色」。</p>
+
+  <div class="toc">
+    <b>目录</b>
+    <a href="#c0">第 0 章 · 几张图的关系</a>
+    <a href="#c1">第 1 章 ·「图一回答的问题」（配图一）</a>
+    <a href="#c2">第 2 章 ·「图二回答的问题」（配图二）</a>
+    <a href="#c3">最后 · 几条硬规矩与学习路径</a>
+  </div>
+
+  <!-- 第 0 章：用一组准确的比喻给几张图定位。每张图一句话：它是什么视角、用来回答什么。 -->
+  <div class="chapter" id="c0">
+    <h2>第 0 章 · 几张图的关系：「一组比喻的名称」</h2>
+    <p class="lead">把「这个项目 / 这个子系统」想成「一个读者熟悉的东西」。</p>
+    <p><span class="metaphor">「图一」是「比喻 A」</span>——「一句话：它让你看清什么」。认路用这张图。</p>
+    <p><span class="metaphor">「图二」是「比喻 B」</span>——「一句话」。理解「某个方面」用这张图。</p>
+    <p><span class="metaphor">「图三」是「比喻 C」</span>——「一句话」。理解「另一个方面」用这张图。</p>
+    <p class="key">三张图的分工：「先在哪张图做什么 → 再到哪张图看什么 → 顺着哪一步钻进第三张图」。三张图共用同一套编号，可以随时互相跳转。</p>
+  </div>
+
+  <!-- 每张图一章。下面的四段结构对「循环类」的图最合适；时序图把「正片」换成按编号的分段讲解，模块地图把「正片」换成「零件分区 + 装配过程」。 -->
+  <div class="chapter" id="c1">
+    <h2>第 1 章 ·「这一章讲的那件事，例如：一个回合的故事」（配图一）</h2>
+    <p class="lead">「一句话点题：读完这一章你会明白什么。」</p>
+
+    <h3 class="plain">开场：「开始之前发生了什么」</h3>
+    <ol class="flow indigo">
+      <li><b>「第一步名称，用动词开头」。</b>「它做什么。为什么放在最前面。没做会怎样。」</li>
+      <li><b>「第二步名称」。</b>「同上：做什么 / 为什么 / 没有它会怎样」。</li>
+    </ol>
+
+    <h3 class="step">正片：「主体流程的名称」（对应图上的 ① – ⑥）</h3>
+    <p>「一句话说明这条流程的本质，让读者先有预期。」</p>
+    <ol class="flow">
+      <!-- 下面第一条是写法示例：动作 + 原因 + 后果，三句话讲完一步。替换成真实内容。 -->
+      <li><b>先算账。</b>每轮开头先数一数「要衡量的东西」现在有多少。为什么要先算？因为下一步要判断「是否快到上限」。「宁可多一步检查，也不能让后面的步骤进行到一半被撑爆。」</li>
+      <li><b>「步骤名称」。</b>「做什么。为什么要有这一步。没有它会怎样。」</li>
+      <li><b>「与外界交互的一步」。</b>「在哪里交互、这是不是唯一的地方、带了哪些保险。」</li>
+      <li><b>「动作 + 记录」。</b>「做完之后为什么回到第一步。」</li>
+    </ol>
+    <p class="key">「这条流程的本质，一句话。例如：每轮只能做两件事之一，结果是逐步逼近出来的。」</p>
+
+    <h3 class="plain">退场：「几个出口」</h3>
+    <table>
+      <tr><th>出口</th><th>什么时候走</th><th>之后发生什么</th></tr>
+      <tr><td>「正常结束」</td><td>「条件」</td><td>「结果」</td></tr>
+      <tr><td>「预算耗尽」</td><td>「条件」</td><td>「怎么收尾」</td></tr>
+      <tr><td>「挂起」</td><td>「条件」</td><td>「怎么恢复」</td></tr>
+      <tr><td>「意外退出」</td><td>「条件」</td><td>「怎么保证收尾」</td></tr>
+    </table>
+
+    <h3 class="plain">横切机制：「不固定在某一步、随时会介入的事」</h3>
+    <p><b>「机制一」。</b><span class="metaphor">「比喻」</span>。「触发条件 → 怎么做 → 做完留下什么 → 兜底手段」。</p>
+    <p><b>「机制二」。</b>「同上」。</p>
+
+    <h3 class="plain">为什么这样设计</h3>
+    <p>「这个设计解决了什么问题、代价是什么。只讲从代码和注释里能看出来的原因，讲不出来的写「推测」。」</p>
+
+    <div class="check"><b>读完这一章，你应该能：</b>□ 「自检一」　□ 「自检二」　□ 「自检三」</div>
+  </div>
+
+  <div class="chapter" id="c2">
+    <h2>第 2 章 ·「图二回答的问题」（配图二）</h2>
+    <p class="lead">「一句话点题。」</p>
+    <h3 class="plain">「按图上的编号分段讲解，每段回答：谁先动、谁等谁、为什么」</h3>
+    <ol class="flow violet">
+      <li><b>「① – ③ 的段落名」</b>「讲什么」。</li>
+      <li><b>「④ – ⑥ 的段落名」</b>「讲什么」。</li>
+      <li><b>「⑦ – ⑧ 的段落名」</b>「讲什么」。</li>
+    </ol>
+    <div class="check"><b>读完这一章，你应该能：</b>□ 「自检一」　□ 「自检二」</div>
+  </div>
+
+  <!-- 最后一章：把全篇收敛成几条能带走的规矩，再给一条按读者类型分流的学习路径。 -->
+  <div class="chapter" id="c3">
+    <h2>最后 · 几条硬规矩与学习路径</h2>
+    <h3 class="plain">「N」条硬规矩（记住这几条，任何调用链都不会迷路）</h3>
+    <p><b>规矩一：「一句话」。</b>「展开两句：它意味着什么、找原因时先问什么。」</p>
+    <p><b>规矩二：「一句话」。</b>「展开两句。」</p>
+    <h3 class="plain">建议的学习路径</h3>
+    <ol class="flow slate">
+      <li><b>第一遍：读导读 + 看图。</b>目标是能用普通话复述「……」。</li>
+      <li><b>第二遍：跑起来对照。</b>「做什么实验、观察什么」。</li>
+      <li><b>第三遍：改一个小东西。</b>「改什么、怎么验证」。</li>
+      <li><b>第四遍：读源码核对。</b>这时候才需要图上的源码标注。</li>
+    </ol>
+    <p class="key">一句话总结：「把这套设计压缩成一句话。」</p>
+  </div>
+</div>
+</body>
+</html>

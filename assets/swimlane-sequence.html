@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>「项目名」·「一条链路的名称」泳道时序图</title>
+<style>
+  body { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; background:#eef2f7; margin:0; padding:36px 24px; color:#0f172a; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .sub { color:#475569; font-size:14px; margin:0 0 20px; }
+  .board { background:#fff; border-radius:16px; box-shadow:0 6px 24px rgba(15,23,42,.08); padding:20px; }
+  svg { width:100%; height:auto; display:block; }
+  .notes { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-top:20px; }
+  .note { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 2px 10px rgba(15,23,42,.06); font-size:13px; line-height:1.7; }
+  .note b { display:block; margin-bottom:4px; }
+  text { font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; }
+</style>
+</head>
+<body>
+<!-- 图型：泳道时序图（深潜模式，服务 L1 / L3）。
+     回答的问题：一次调用跨模块的先后顺序——谁先动、谁等谁、结果怎么回来。
+     画法要点：
+       · 一条泳道 = 一个参与方；泳道内的小盒子 = 这个参与方自己做的事。
+       · 箭头按时间从上往下排，每个箭头配一个编号；标签压在生命线上时，下面垫一个白色矩形。
+       · 回环（回到下一轮）用橙色虚线从最左侧绕行，不要穿过任何盒子。
+       · 泳道 4–6 条最易读；超过就拆成两张图。 -->
+
+<div class="wrap">
+  <h1>「项目名」·「一条链路的名称」泳道时序图</h1>
+  <p class="sub">「一句话：这条链路从哪里开始、到哪里结束」｜ 编号 ① – ⑧ 按时间顺序阅读</p>
+  <div class="board">
+  <svg viewBox="0 0 1240 1150" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="mSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+      <marker id="mIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f46e5"/></marker>
+      <marker id="mGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+      <marker id="mViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+      <marker id="mOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+    </defs>
+
+    <text x="60" y="42" font-size="22" font-weight="700">「链路名称」· 泳道时序图</text>
+    <text x="60" y="66" font-size="13" fill="#475569">「N」条泳道：「参与方一」→「参与方二」→「参与方三」→「参与方四」｜「一句话提醒：哪里会等待、哪里可能挂起」</text>
+
+    <rect x="60" y="90" width="1120" height="760" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="84" y="118" font-size="13" font-weight="700">「链路起点函数」起步（对照图上的 ① – ⑧）</text>
+
+    <!-- 泳道背景 -->
+    <rect x="80" y="180" width="220" height="630" fill="#eff6ff" opacity="0.5"/>
+    <rect x="320" y="180" width="220" height="630" fill="#eef2ff" opacity="0.5"/>
+    <rect x="560" y="180" width="220" height="630" fill="#faf5ff" opacity="0.6"/>
+    <rect x="800" y="180" width="360" height="630" fill="#f0fdf4" opacity="0.6"/>
+
+    <!-- 泳道头 -->
+    <rect x="80" y="180" width="220" height="40" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="190" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">「调用方」</text>
+    <rect x="320" y="180" width="220" height="40" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+    <text x="430" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">「核心模块」</text>
+    <rect x="560" y="180" width="220" height="40" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="670" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">「审批 / 校验」</text>
+    <rect x="800" y="180" width="360" height="40" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="980" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">「执行端」</text>
+
+    <!-- 生命线 -->
+    <line x1="190" y1="220" x2="190" y2="810" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="430" y1="220" x2="430" y2="810" stroke="#a5b4fc" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="670" y1="220" x2="670" y2="810" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="980" y1="220" x2="980" y2="810" stroke="#86efac" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+    <!-- ① 调用方 → 核心模块 -->
+    <rect x="196" y="266" width="110" height="22" fill="#ffffff"/>
+    <text x="206" y="280" font-size="10" font-weight="700" fill="#1e40af">① 「调用请求」</text>
+    <line x1="200" y1="290" x2="316" y2="290" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#mIndigo)"/>
+
+    <!-- ② 核心模块自己做的事 -->
+    <rect x="326" y="320" width="208" height="66" rx="8" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="334" y="342" font-size="10.5" font-weight="700" fill="#3730a3">② 「入口函数」</text>
+    <text x="334" y="360" font-size="9.5">「第一步做什么」</text>
+    <text x="334" y="376" font-size="9.5">「第二步做什么」</text>
+
+    <!-- ③ 核心模块 → 审批 -->
+    <rect x="440" y="406" width="200" height="22" fill="#ffffff"/>
+    <text x="446" y="420" font-size="10" font-weight="700" fill="#5b21b6">③ 「提交审批 / 校验」</text>
+    <line x1="436" y1="430" x2="664" y2="430" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#mViolet)"/>
+
+    <!-- ④ 审批自己做的事 -->
+    <rect x="576" y="460" width="208" height="100" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="584" y="482" font-size="10.5" font-weight="700" fill="#5b21b6">④ 「判定」</text>
+    <text x="584" y="504" font-size="9.5">「分支 A：放行」</text>
+    <text x="584" y="522" font-size="9.5">「分支 B：等待 / 拒绝」</text>
+    <text x="584" y="540" font-size="9.5">「超时怎么处理」</text>
+
+    <!-- ⑤ 审批 → 执行端 -->
+    <rect x="674" y="576" width="180" height="22" fill="#ffffff"/>
+    <text x="680" y="590" font-size="10" font-weight="700" fill="#166534">⑤ 「放行后执行」</text>
+    <line x1="670" y1="600" x2="974" y2="600" stroke="#16a34a" stroke-width="2.5" marker-end="url(#mGreen)"/>
+
+    <!-- ⑥ 执行端自己做的事 -->
+    <rect x="816" y="620" width="328" height="80" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="826" y="642" font-size="10.5" font-weight="700" fill="#166534">⑥ 「按类型分派执行」</text>
+    <text x="826" y="662" font-size="9.5">「执行方式一：…」</text>
+    <text x="826" y="680" font-size="9.5">「执行方式二：…」</text>
+
+    <!-- ⑦ 执行端 → 核心模块 -->
+    <rect x="440" y="714" width="200" height="22" fill="#ffffff"/>
+    <text x="446" y="728" font-size="10" font-weight="700" fill="#334155">⑦ 「结果返回」</text>
+    <line x1="980" y1="740" x2="436" y2="740" stroke="#334155" stroke-width="2.5" marker-end="url(#mSlate)"/>
+
+    <!-- ⑧ 核心模块收尾 -->
+    <rect x="326" y="752" width="208" height="48" rx="8" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="334" y="772" font-size="10.5" font-weight="700" fill="#3730a3">⑧ 「结果回填」</text>
+    <text x="334" y="790" font-size="9.5">「写入历史 / 返回调用方」</text>
+
+    <!-- 回环虚线：从最左侧绕行 -->
+    <polyline points="322,776 66,776 66,268 74,268" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#mOrange)"/>
+    <text x="54" y="520" font-size="10.5" fill="#ea580c" text-anchor="middle" transform="rotate(-90 54 520)">回到下一轮（示例）</text>
+
+    <!-- 图例 -->
+    <text x="80" y="874" font-size="10.5" fill="#475569">图例：靛蓝＝请求下行 · 紫＝审批 / 校验 · 绿＝执行放行 · 深灰＝结果返回 · 橙虚线＝回环</text>
+
+    <!-- 底部面板：逐条解释编号 -->
+    <rect x="60" y="888" width="1120" height="240" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="84" y="916" font-size="13" font-weight="700">分步说明（对照图中 ① – ⑧ 编号阅读）</text>
+
+    <text x="84" y="944" font-size="10.5" font-weight="700" fill="#3730a3">① – ③ 「发起与准备」</text>
+    <text x="84" y="968" font-size="10.5">① 「谁发起、带什么」</text>
+    <text x="84" y="986" font-size="10" fill="#64748b">「补充」</text>
+    <text x="84" y="1010" font-size="10.5">② 「核心模块先做什么」</text>
+    <text x="84" y="1028" font-size="10" fill="#64748b">「补充」</text>
+    <text x="84" y="1052" font-size="10.5">③ 「为什么在这里提交审批」</text>
+    <text x="84" y="1070" font-size="10" fill="#64748b">「补充」</text>
+
+    <text x="452" y="944" font-size="10.5" font-weight="700" fill="#3730a3">④ – ⑥ 「判定与执行」</text>
+    <text x="452" y="968" font-size="10.5">④ 「有哪几种判定结果」</text>
+    <text x="452" y="986" font-size="10" fill="#64748b">「补充」</text>
+    <text x="452" y="1010" font-size="10.5">⑤ 「放行之后去哪」</text>
+    <text x="452" y="1028" font-size="10" fill="#64748b">「补充」</text>
+    <text x="452" y="1052" font-size="10.5">⑥ 「不同类型分别怎么执行」</text>
+    <text x="452" y="1070" font-size="10" fill="#64748b">「补充」</text>
+
+    <text x="820" y="944" font-size="10.5" font-weight="700" fill="#3730a3">⑦ – ⑧ 「回流」</text>
+    <text x="820" y="968" font-size="10.5">⑦ 「结果怎么回到核心模块」</text>
+    <text x="820" y="986" font-size="10" fill="#64748b">「补充」</text>
+    <text x="820" y="1010" font-size="10.5">⑧ 「回填之后发生什么」</text>
+    <text x="820" y="1028" font-size="10" fill="#64748b">「补充」</text>
+    <text x="820" y="1052" font-size="10.5">「等待 / 挂起机制一句话」</text>
+    <text x="820" y="1070" font-size="10" fill="#64748b">「等多久、超时怎么办、怎么恢复」</text>
+  </svg>
+  </div>
+
+  <div class="notes">
+    <div class="note"><b>「这张图回答了什么问题」</b>「一句话：一次调用从发起到回流的完整顺序。」</div>
+    <div class="note"><b>「最值得注意的一步」</b>「例如：哪一步会等待外部输入，等待期间系统处于什么状态。」</div>
+    <div class="note"><b>配套阅读</b>「指向学习包里的配套导读章节。」</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>「项目名」学习路线</title>
+<style>
+  body { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; background:#eef2f7; margin:0; padding:36px 24px; color:#0f172a; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .sub { color:#475569; font-size:14px; margin:0 0 20px; }
+  .board { background:#fff; border-radius:16px; box-shadow:0 6px 24px rgba(15,23,42,.08); padding:20px; }
+  svg { width:100%; height:auto; display:block; }
+  .notes { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-top:20px; }
+  .note { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 2px 10px rgba(15,23,42,.06); font-size:13px; line-height:1.7; }
+  .note b { display:block; margin-bottom:4px; }
+  text { font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; }
+</style>
+</head>
+<body>
+<!-- 图型：学习路线图（完整模式入口页的主图，或单独作为 index 的路线部分）。
+     回答的问题：分几步学、每步学到什么程度算会。
+     每一级四栏：这一级回答的问题 / 学完能做到 / 产出 / 过关自检。
+     按实际模式裁剪：速览只留 L0–L1，深潜只留 L2–L3；没产出的级别直接删行，不要留空壳。 -->
+
+<div class="wrap">
+  <h1>「项目名」学习路线</h1>
+  <p class="sub">L0 认识 → L1 链路 → L2 地图 → L3 机制 → L4 贡献 ｜ 每一级只回答一个问题，都有明确的过关标准</p>
+  <div class="board">
+  <svg viewBox="0 0 1240 1090" xmlns="http://www.w3.org/2000/svg">
+    <text x="60" y="42" font-size="22" font-weight="700">「项目名」学习路线 · 从「认识」到「能改」</text>
+    <text x="60" y="66" font-size="13" fill="#475569">一次读不完一个大项目，但可以分五次读完 —— 每一级的产出都是下一级的入口</text>
+
+    <rect x="60" y="100" width="1120" height="834" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="80" y="126" font-size="13" font-weight="700" fill="#334155">五级学习梯度 · 每一级 = 一个问题 + 一个目标 + 一组产出 + 一套过关自检</text>
+
+    <!-- L0 -->
+    <rect x="90" y="146" width="1060" height="144" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="91" y="147" width="199" height="142" rx="9" fill="#eff6ff"/>
+    <text x="106" y="186" font-size="24" font-weight="700" fill="#1d4ed8">L0</text>
+    <text x="106" y="212" font-size="13" font-weight="700" fill="#1e40af">「五分钟认识」</text>
+    <text x="106" y="234" font-size="10.5" fill="#1e40af">这一级回答：</text>
+    <text x="106" y="252" font-size="10.5" fill="#1e40af">「这是什么？」</text>
+    <rect x="106" y="262" width="120" height="24" rx="12" fill="#dbeafe"/>
+    <text x="166" y="278" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">约 5 分钟</text>
+    <line x1="300" y1="160" x2="300" y2="276" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="316" y="174" font-size="10.5" font-weight="700" fill="#334155">学完能做到</text>
+    <text x="316" y="198" font-size="10.5">「用三句话说清项目解决什么问题、给谁用」</text>
+    <text x="316" y="218" font-size="10.5">「核心概念不再陌生」</text>
+    <line x1="600" y1="160" x2="600" y2="276" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="616" y="174" font-size="10.5" font-weight="700" fill="#334155">产出（图 + 文）</text>
+    <text x="616" y="198" font-size="10.5">「一页纸速览 · 术语表」</text>
+    <text x="616" y="218" font-size="10.5">「全景图（只看层标题）」</text>
+    <text x="616" y="238" font-size="10.5">「三条要点卡」</text>
+    <line x1="900" y1="160" x2="900" y2="276" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="916" y="174" font-size="10.5" font-weight="700" fill="#334155">过关自检</text>
+    <text x="916" y="200" font-size="10.5">□ 「能向外行讲清项目用途」</text>
+    <text x="916" y="224" font-size="10.5">□ 「核心术语都听得懂」</text>
+
+    <!-- L1 -->
+    <rect x="90" y="302" width="1060" height="144" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="91" y="303" width="199" height="142" rx="9" fill="#f0fdf4"/>
+    <text x="106" y="342" font-size="24" font-weight="700" fill="#15803d">L1</text>
+    <text x="106" y="368" font-size="13" font-weight="700" fill="#166534">「主干链路」</text>
+    <text x="106" y="390" font-size="10.5" fill="#166534">这一级回答：</text>
+    <text x="106" y="408" font-size="10.5" fill="#166534">「它怎么跑起来？」</text>
+    <rect x="106" y="418" width="120" height="24" rx="12" fill="#dcfce7"/>
+    <text x="166" y="434" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">约 20 分钟</text>
+    <line x1="300" y1="316" x2="300" y2="432" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="316" y="330" font-size="10.5" font-weight="700" fill="#334155">学完能做到</text>
+    <text x="316" y="354" font-size="10.5">「跟着编号走通 1–2 条主链路」</text>
+    <text x="316" y="374" font-size="10.5">「一次请求 / 一次任务的全过程」</text>
+    <line x1="600" y1="316" x2="600" y2="432" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="616" y="330" font-size="10.5" font-weight="700" fill="#334155">产出（图 + 文）</text>
+    <text x="616" y="354" font-size="10.5">「带编号流转的全景图」</text>
+    <text x="616" y="374" font-size="10.5">「底部时序面板」</text>
+    <text x="616" y="394" font-size="10.5">「链路导读」</text>
+    <line x1="900" y1="316" x2="900" y2="432" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="916" y="330" font-size="10.5" font-weight="700" fill="#334155">过关自检</text>
+    <text x="916" y="356" font-size="10.5">□ 「能复述一次请求经过的每一站」</text>
+    <text x="916" y="380" font-size="10.5">□ 「知道数据在哪一步落盘」</text>
+
+    <!-- L2 -->
+    <rect x="90" y="458" width="1060" height="144" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+    <rect x="91" y="459" width="199" height="142" rx="9" fill="#f0fdfa"/>
+    <text x="106" y="498" font-size="24" font-weight="700" fill="#0f766e">L2</text>
+    <text x="106" y="524" font-size="13" font-weight="700" fill="#134e4a">「模块地图」</text>
+    <text x="106" y="546" font-size="10.5" fill="#134e4a">这一级回答：</text>
+    <text x="106" y="564" font-size="10.5" fill="#134e4a">「代码在哪？」</text>
+    <rect x="106" y="574" width="120" height="24" rx="12" fill="#ccfbf1"/>
+    <text x="166" y="590" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">约 30 分钟</text>
+    <line x1="300" y1="472" x2="300" y2="588" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="316" y="486" font-size="10.5" font-weight="700" fill="#334155">学完能做到</text>
+    <text x="316" y="510" font-size="10.5">「知道每个模块管什么」</text>
+    <text x="316" y="530" font-size="10.5">「改某个功能该去哪个目录」</text>
+    <line x1="600" y1="472" x2="600" y2="588" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="616" y="486" font-size="10.5" font-weight="700" fill="#334155">产出（图 + 文）</text>
+    <text x="616" y="510" font-size="10.5">「模块地图（一卡一职责）」</text>
+    <text x="616" y="530" font-size="10.5">「装配链图」</text>
+    <text x="616" y="550" font-size="10.5">「目录索引」</text>
+    <line x1="900" y1="472" x2="900" y2="588" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="916" y="486" font-size="10.5" font-weight="700" fill="#334155">过关自检</text>
+    <text x="916" y="512" font-size="10.5">□ 「给一个功能名能指出模块」</text>
+    <text x="916" y="536" font-size="10.5">□ 「说得出模块间依赖方向」</text>
+
+    <!-- L3 -->
+    <rect x="90" y="614" width="1060" height="144" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="91" y="615" width="199" height="142" rx="9" fill="#faf5ff"/>
+    <text x="106" y="654" font-size="24" font-weight="700" fill="#6d28d9">L3</text>
+    <text x="106" y="680" font-size="13" font-weight="700" fill="#5b21b6">「核心机制」</text>
+    <text x="106" y="702" font-size="10.5" fill="#5b21b6">这一级回答：</text>
+    <text x="106" y="720" font-size="10.5" fill="#5b21b6">「为什么这样设计？」</text>
+    <rect x="106" y="730" width="120" height="24" rx="12" fill="#ede9fe"/>
+    <text x="166" y="746" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">约 1–2 小时</text>
+    <line x1="300" y1="628" x2="300" y2="744" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="316" y="642" font-size="10.5" font-weight="700" fill="#334155">学完能做到</text>
+    <text x="316" y="666" font-size="10.5">「深入 1–3 个核心子系统」</text>
+    <text x="316" y="686" font-size="10.5">「能解释关键的设计取舍」</text>
+    <line x1="600" y1="628" x2="600" y2="744" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="616" y="642" font-size="10.5" font-weight="700" fill="#334155">产出（图 + 文）</text>
+    <text x="616" y="666" font-size="10.5">「状态循环图 · 泳道时序图」</text>
+    <text x="616" y="686" font-size="10.5">「脱源码深度导读」</text>
+    <text x="616" y="706" font-size="10.5">「源码索引（仅此级出现）」</text>
+    <line x1="900" y1="628" x2="900" y2="744" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="916" y="642" font-size="10.5" font-weight="700" fill="#334155">过关自检</text>
+    <text x="916" y="668" font-size="10.5">□ 「讲得清每轮每步干什么、为什么」</text>
+    <text x="916" y="692" font-size="10.5">□ 「说得出一个设计权衡」</text>
+
+    <!-- L4 -->
+    <rect x="90" y="770" width="1060" height="144" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+    <rect x="91" y="771" width="199" height="142" rx="9" fill="#fff7ed"/>
+    <text x="106" y="810" font-size="24" font-weight="700" fill="#c2410c">L4</text>
+    <text x="106" y="836" font-size="13" font-weight="700" fill="#9a3412">「上手贡献」</text>
+    <text x="106" y="858" font-size="10.5" fill="#9a3412">这一级回答：</text>
+    <text x="106" y="876" font-size="10.5" fill="#9a3412">「我怎么改？」</text>
+    <rect x="106" y="886" width="120" height="24" rx="12" fill="#ffedd5"/>
+    <text x="166" y="902" font-size="10" font-weight="700" fill="#c2410c" text-anchor="middle">约半天</text>
+    <line x1="300" y1="784" x2="300" y2="900" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="316" y="798" font-size="10.5" font-weight="700" fill="#334155">学完能做到</text>
+    <text x="316" y="822" font-size="10.5">「独立完成一个小改动」</text>
+    <text x="316" y="842" font-size="10.5">「并跑通相关测试」</text>
+    <line x1="600" y1="784" x2="600" y2="900" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="616" y="798" font-size="10.5" font-weight="700" fill="#334155">产出（图 + 文）</text>
+    <text x="616" y="822" font-size="10.5">「贡献路线图 · 扩展点清单」</text>
+    <text x="616" y="842" font-size="10.5">「断点实验建议」</text>
+    <text x="616" y="862" font-size="10.5">「第一个改动的修改入口」</text>
+    <line x1="900" y1="784" x2="900" y2="900" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="916" y="798" font-size="10.5" font-weight="700" fill="#334155">过关自检</text>
+    <text x="916" y="824" font-size="10.5">□ 「本地环境跑通」</text>
+    <text x="916" y="848" font-size="10.5">□ 「找到扩展点」</text>
+    <text x="916" y="872" font-size="10.5">□ 「完成第一个小改动」</text>
+
+    <!-- 两条贯穿线 -->
+    <rect x="60" y="958" width="1120" height="116" rx="14" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <rect x="90" y="972" width="520" height="86" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+    <text x="106" y="994" font-size="12" font-weight="700">导读层 · 贯穿全部五级</text>
+    <text x="106" y="1012" font-size="10">图给骨架 · 导读给血肉 · 源码索引给钉子</text>
+    <text x="106" y="1030" font-size="10">L0–L2 的内容不带函数名与行号</text>
+    <text x="106" y="1048" font-size="10">L3 才出现行号级标注；比喻可用但须标注</text>
+    <rect x="650" y="972" width="520" height="86" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+    <text x="666" y="994" font-size="12" font-weight="700">按读者类型选路径</text>
+    <text x="666" y="1012" font-size="10">学习者：L0 → L1 → L2 → L3 → L4 顺序走</text>
+    <text x="666" y="1030" font-size="10">贡献者：L0 → L2 → L4，遇到不懂再回 L3</text>
+    <text x="666" y="1048" font-size="10">汇报 / 面试：L0 → L1 → L3，重点是讲清链路与取舍</text>
+  </svg>
+  </div>
+
+  <div class="notes">
+    <div class="note"><b>怎么用这张图</b>先找到自己现在在哪一级，只读该级「产出」栏列出的文件，读完用「过关自检」检验。</div>
+    <div class="note"><b>时间只是参考</b>「按实际项目规模调整各级的时间估计，并说明依据。」</div>
+    <div class="note"><b>下一份文件</b>「指向学习包的入口页或第一份导读。」</div>
+  </div>
+</div>
+</body>
+</html>
