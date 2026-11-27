@@ -1,7 +1,9 @@
 ---
 name: project-learn
 description: |
-  让 AI 系统性阅读一个陌生的代码项目，并生成「带图、能自学」的学习包：全景架构图、核心机制图、去掉源码标注的导读、分梯度的学习路线——而不是一份晦涩的分析报告。Use whenever the user wants to understand, learn, study, onboard to, or start contributing to a codebase or project: 「帮我看看这个项目」「看不懂这个项目」「这个项目是干嘛的」「画个架构图」「讲讲 XX 模块怎么实现」「我要快速上手 / 学习 / 贡献这个项目」 — even if they don't say "架构图" or "导读".
+  让 AI 系统性阅读一个陌生的代码项目，并生成「带图、能自学」的学习包：全景架构图、核心机制图、去掉源码标注的导读、分梯度的学习路线——而不是一份晦涩的分析报告。Use whenever the user wants to understand, learn, study, onboard to, or start contributing to a codebase or project: 「帮我看看这个项目」「看不懂这个项目」「这个项目是干嘛的」「画个架构图」「讲讲 XX 模块怎么实现」「我要快速上手 / 学习 / 贡献这个项目」 — even if they don't say "架构图" or "导读". Also matches English requests such as "help me understand this repo", "explain how this module works", "draw an architecture diagram", "onboard me to this codebase".
+license: MIT
+compatibility: Needs Python 3.8+ only for the SVG audit script (standard library only). A read-only explorer sub-agent is optional; the main agent can run the checklist itself.
 ---
 
 # project-learn
@@ -47,9 +49,9 @@ description: |
 
 ### ③ 分层探索
 
-- **全景事实**：派 1 个探索代理（只读搜索型子代理，如 Explore），用 [references/exploration.md](references/exploration.md) 里的「侦察清单」，限 1500 字。
-- **子系统事实**（深潜和完整模式）：每个核心子系统 1 个代理，在同一条消息里并行派出，用「深挖清单」，要求文件和行号级的事实，限 2000 字。
-- **环境里没有只读探索子代理时**：主代理按同一份清单自查，同样限字数、同样落盘事实卡——清单里的字数上限正是为这种情况准备的，防止自查变成把代码抄进上下文。
+- **全景事实**：环境提供只读探索子代理时（ZCode 的 Explore、Claude Code 的 Task/Explore、其他环境的等价能力），派 1 个，用 [references/exploration.md](references/exploration.md) 里的「侦察清单」，限 1500 字。
+- **子系统事实**（深潜和完整模式）：每个核心子系统 1 个代理，在同一次请求里并行派出，用「深挖清单」，要求文件和行号级的事实，限 2000 字。
+- **环境里没有子代理能力时**：主代理按同一份清单自查，同样限字数、同样落盘事实卡——清单里的字数上限正是为这种情况准备的，防止自查变成把代码抄进上下文。
 - 把结果整理成**事实卡**，写入输出目录的 `facts.md`（格式见 exploration.md）。
 
 先落盘再作图：图和导读只能引用事实卡，这样两者不会各说各话；完整模式的任务很长，上下文被压缩之后也有据可查。
@@ -64,7 +66,7 @@ description: |
 从 `assets/` 复制对应模板到输出目录，替换内容。模板自带配色、marker 定义和三件套结构（图主体 + 时序面板 + 要点卡）。
 
 - 需要自己加卡片或改布局时，遵守 [references/diagram-style.md](references/diagram-style.md) 的几何规则；**viewBox 高度和卡片高度不是模板里的固定值**，要按实际内容行数重算，换算公式在同一文件里。
-- 每张图完成后运行 `python <本 skill 目录>/scripts/audit_svg.py <文件>`，按报告修到 PASS。能用浏览器的话再打开看一眼整体观感。
+- 每张图完成后运行 `python <本 skill 目录>/scripts/audit_svg.py <文件>`，按报告修到 PASS。环境里有浏览器或看图能力的话，再打开看一眼整体观感。
 
 每张图都要审：手写 SVG 坐标几乎必然出现文字溢出和箭头压字，而读者对图的第一印象就是「糊不糊」。
 
@@ -88,7 +90,7 @@ description: |
 想继续的话，可以对调度模块做深潜。
 ```
 
-用户想把学习包发布成公网链接时，交给 `zcode-site:site-deploy`（按静态站点处理）。
+用户想把学习包发布成公网链接时，用环境里可用的静态站点部署能力（如 ZCode 的 site-deploy、vercel / netlify CLI），按静态站点处理；没有就直接交付本地文件。
 
 ## 贯穿规则
 
