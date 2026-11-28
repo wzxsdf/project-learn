@@ -65,6 +65,8 @@ compatibility: Needs Python 3.8+ only for the SVG audit script (standard library
 
 从 `assets/` 复制对应模板到输出目录，替换内容。模板自带配色、marker 定义和三件套结构（图主体 + 时序面板 + 要点卡）。
 
+只画 ④ 清单里的图：已有的图内容没变就直接复用不重画，回答不了问题的图不硬凑（一图一问）。
+
 - 需要自己加卡片或改布局时，遵守 [references/diagram-style.md](references/diagram-style.md) 的几何规则；**viewBox 高度和卡片高度不是模板里的固定值**，要按实际内容行数重算，换算公式在同一文件里。
 - 每张图完成后运行 `python <本 skill 目录>/scripts/audit_svg.py <文件>`，按报告修到 PASS。环境里有浏览器或看图能力的话，再打开看一眼整体观感。
 
@@ -72,15 +74,15 @@ compatibility: Needs Python 3.8+ only for the SVG audit script (standard library
 
 ### ⑥ 写导读
 
-每张图配一章，模板是 `assets/guide.html`，写法见 [references/guide-writing.md](references/guide-writing.md)。核心是去掉文件名和行号，用普通话讲每一步做什么、为什么要有它、没有它会怎样。
+每张图配一章，模板是 `assets/guide.html`，写法见 [references/guide-writing.md](references/guide-writing.md)。核心是用普通话讲每一步做什么、为什么要有它、没有它会怎样。正文不抄「文件 : 行号」定位串，但深潜章节可以点到图上出现过的关键函数名，帮读者把图和源码对上。
 
 ### ⑦ 验收
 
-对照 [references/acceptance.md](references/acceptance.md) 过四道门：事实门（抽查 5 处标注回源码核对）、可读门（术语、编号、导读）、视觉门（审查脚本全部 PASS）、交付门（入口页链接可达）。
+对照 [references/acceptance.md](references/acceptance.md) 过四道门：事实门（抽查 5 处标注回源码核对）、可读门（术语、编号、导读）、视觉门（审查脚本全部 PASS）、交付门（`python <本 skill 目录>/scripts/check_package.py <输出目录> --project <被学习项目根>` 全部 PASS）。
 
 ### ⑧ 交付
 
-用 `assets/index.html` 生成入口页，按梯度排好阅读顺序。最终回复写清楚四件事——入口链接、模式与覆盖梯度、建议阅读顺序、未覆盖或属推测的内容。例如：
+用 `assets/index.html` 生成入口页，按梯度排好阅读顺序。完整模式在入口页写明覆盖范围：深潜了哪几个核心子系统、为什么选它们（依据侦察报告的候选排序）、哪些子系统未覆盖。最终回复写清楚四件事——入口链接、模式与覆盖梯度、建议阅读顺序、未覆盖或属推测的内容。例如：
 
 ```text
 学习包已生成：E:\xxx\demo-learn\index.html
@@ -97,7 +99,7 @@ compatibility: Needs Python 3.8+ only for the SVG audit script (standard library
 1. **事实先行**。图和导读只引用 `facts.md`；查不到的写「未知」或「推测」，不编。
 2. **一图一问**。一张图只回答一个问题，写不出这个问题就不该画这张图。
 3. **编号贯通**。同一条链路在所有图、面板、导读里用同一套编号。
-4. **源码标注分级**。L0–L1 的图标注到模块或目录级，L2 到文件级，L3 才到函数和行号级；导读正文一律不带。读者在建立地图的阶段不需要行号，那只会增加负担。
+4. **源码标注分级**。L0–L1 的图标注到模块或目录级，L2 到文件级，L3 才到函数和行号级；导读正文不抄定位串，L0–L2 章节不带源码标识，L3 章节只点到图上出现过的关键函数名。读者在建立地图的阶段不需要行号，那只会增加负担。
 5. **角色名统一**。给色带和泳道起的「角色」名（「海关」「发动机」「信箱」）在图和导读里保持一致。
 
 ## 文件索引
@@ -118,6 +120,7 @@ compatibility: Needs Python 3.8+ only for the SVG audit script (standard library
 | `assets/guide.html` | 导读模板 |
 | `assets/index.html` | 学习包入口页模板 |
 | `scripts/audit_svg.py` | 每张图完成后运行；只依赖 Python 标准库 |
+| `scripts/check_package.py` | 交付前运行：链接可达、引用行号未漂移；只依赖 Python 标准库 |
 
 一个完整模式的学习包长这样（速览和深潜是它的子集）：
 
