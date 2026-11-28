@@ -37,7 +37,7 @@ compatibility: Needs Python 3.8+ only for the SVG audit script (standard library
 
 ### ① 定目标
 
-从用户的话里推断三件事：目的（学习 / 贡献 / 讲解面试）、关注点（整个项目还是某个模块）、深度（对应上表的模式）。确认项目根目录。
+从用户的话里推断三件事：目的（学习 / 贡献 / 讲解面试）、关注点（整个项目还是某个模块）、深度（对应上表的模式）。确认项目根目录。用户用模式技能（`/project-learn-overview`、`/project-learn-deep-dive`、`/project-learn-full`）或在消息里明说了模式时，跳过判断直接采用该模式。
 
 ### ② 侦察
 
@@ -121,6 +121,7 @@ compatibility: Needs Python 3.8+ only for the SVG audit script (standard library
 | `assets/index.html` | 学习包入口页模板 |
 | `scripts/audit_svg.py` | 每张图完成后运行；只依赖 Python 标准库 |
 | `scripts/check_package.py` | 交付前运行：链接可达、引用行号未漂移；只依赖 Python 标准库 |
+| `variants/` + `scripts/install_variants.py` | 需要按模式分名的斜杠命令时：安装 `/project-learn-overview` 等模式技能 |
 
 一个完整模式的学习包长这样（速览和深潜是它的子集）：
 

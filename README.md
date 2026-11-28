@@ -136,6 +136,17 @@ gemini skills install https://github.com/wzxsdf/project-learn.git --consent
 
 > 同名技能项目级优先于用户级。ZCode 还支持优先级更高的 `<项目>/.zcode/skills/`。
 
+### 可选 · 安装模式技能（用独立名字直接指定模式）
+
+主技能安装后，ZCode / Claude Code 里已经可以用 `/project-learn` 触发（技能会自动注册为同名斜杠命令）。如果你还想**用不同名字直接锁定模式**，运行安装脚本，把三个「模式入口」变体装到主技能旁边：
+
+```bash
+python <project-learn 所在路径>/scripts/install_variants.py                    # 默认装到 ~/.agents/skills
+python <project-learn 所在路径>/scripts/install_variants.py --target ~/.claude/skills   # Claude Code
+```
+
+之后可用：`/project-learn-overview`（速览）、`/project-learn-deep-dive`（深潜）、`/project-learn-full`（完整）。变体是薄入口（各一个 SKILL.md），工作流仍读取主技能那份，不会重复维护；卸载用 `--remove`。Codex 里用 `$project-learn-full` 的提及写法，Cursor / Gemini CLI 按各变体的描述自动触发。
+
 ### 没有技能机制的 agent
 
 任何能读文件的 AI 助手都能用。把仓库克隆到任意位置，对它说一句话，让它把技能文件当工作规范读：
@@ -166,7 +177,19 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.agents\skills\project-learn
 
 ## 使用
 
-对 agent 说人话即可。支持技能自动触发的环境会自己加载；也可以用斜杠命令强制加载（如 Claude Code、ZCode 的 `/project-learn`，Codex 里输入 `$` 提及技能或用 `/skills` 查看）。
+对 agent 说人话即可。支持技能自动触发的环境会自己加载；也可以用斜杠命令强制加载（如 Claude Code、ZCode 的 `/project-learn`，Codex 里输入 `$` 提及技能或用 `/skills` 查看）：
+
+```text
+/project-learn  帮我看看 E:\path\to\some-project        ← 自动选模式
+```
+
+装了模式技能（见[安装](#安装)）之后，还可以用独立名字直接锁定模式：
+
+```text
+/project-learn-overview  E:\path\to\some-project        ← 速览
+/project-learn-deep-dive  some-project 的调度模块        ← 深潜
+/project-learn-full  some-project，我想参与贡献          ← 完整
+```
 
 ```text
 帮我看看 E:\path\to\some-project 这个项目是干嘛的     ← 速览
@@ -228,9 +251,14 @@ project-learn/
 │   ├── learning-roadmap.html       学习路线图模板
 │   ├── guide.html                  导读模板
 │   └── index.html                  学习包入口页模板
+├── variants/                       模式技能（薄入口，指回主工作流）
+│   ├── project-learn-overview/     速览模式 → /project-learn-overview
+│   ├── project-learn-deep-dive/    深潜模式 → /project-learn-deep-dive
+│   └── project-learn-full/         完整模式 → /project-learn-full
 └── scripts/
     ├── audit_svg.py            SVG 几何审查（标准库实现）
-    └── check_package.py        交付检查：链接可达 + 引用行号未漂移（标准库实现）
+    ├── check_package.py        交付检查：链接可达 + 引用行号未漂移（标准库实现）
+    └── install_variants.py     把模式技能装到主技能旁边（标准库实现）
 ```
 
 ## 常见问题
@@ -275,7 +303,7 @@ Claude Code、Codex、Cursor、Gemini CLI、ZCode 原生支持，装进各自的
 - ✅ 速览模式端到端（DeerFlow，独立上下文代理实测：侦察 → 出图 → 审查 → 导读 → 验收全流程）
 - ✅ 审查脚本对 16 份真实图的回归（0 误报）+ 7 类植入缺陷的检出
 - ✅ 交付检查脚本的链接与行号漂移检出（合成样例实测）
-- ⏳ 深潜 / 完整模式、多代理并行探索路径待实测；线型语义规范与事实四档在实际出图中的效果待回归
+- ⏳ 深潜 / 完整模式、多代理并行探索路径待实测；模式技能变体与线型语义规范、事实四档在实际出图中的效果待回归
 
 ## English
 
@@ -284,7 +312,7 @@ Claude Code、Codex、Cursor、Gemini CLI、ZCode 原生支持，装进各自的
 - **Install** — clone into your agent's skills folder (the directory must be named `project-learn`):
   - Claude Code: `git clone https://github.com/wzxsdf/project-learn.git ~/.claude/skills/project-learn`
   - Codex / Cursor / Gemini CLI / ZCode: `git clone https://github.com/wzxsdf/project-learn.git ~/.agents/skills/project-learn`
-- **Use** — just ask in plain words: "Help me understand this project", "Explain how the scheduling module works", "Draw an architecture diagram of this repo". Three modes: overview (L0–L1), deep-dive (L2–L3), full (L0–L4).
+- **Use** — just ask in plain words: "Help me understand this project", "Explain how the scheduling module works", "Draw an architecture diagram of this repo". Three modes: overview (L0–L1), deep-dive (L2–L3), full (L0–L4). In Claude Code / ZCode the skill is also available as `/project-learn`; run `scripts/install_variants.py` to additionally get `/project-learn-overview`, `/project-learn-deep-dive` and `/project-learn-full` (thin entry skills that reuse the same workflow).
 - **Output** — static HTML pages written to a sibling folder `<project>-learn/`. Your repository is never modified.
 - **Requirements** — any AI coding agent. Python 3.8+ is needed only by the SVG audit script (standard library only).
 - **Language note** — the skill's instructions and templates are currently written in Chinese. It works on codebases in any programming language; output quality in English-language sessions has not been verified yet.
